@@ -649,9 +649,8 @@ p {
   display: block;
   margin-bottom: 10px;
   color: var(--green-dark);
-  font-family: Georgia, serif;
   font-size: 44px;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .impact-item span {
@@ -709,10 +708,9 @@ p {
 }
 
 .image-caption strong {
-  font-family: Georgia, serif;
   font-size: 20px;
   line-height: 1.4;
-  font-weight: 400;
+  font-weight: 700;
 }
 
 .about-content h2 {
@@ -882,35 +880,37 @@ p {
 }
 
 .project-budget {
-  min-width: 235px;
-  padding: 25px;
+  flex-shrink: 0;
+  width: 260px;
+  padding: 20px;
   border: 1px solid rgba(255, 255, 255, .25);
 }
 
+.project-budget strong{
+  margin: 10px 0;
+  color: #e5b86f;
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
 .project-budget small,
-.project-budget strong,
 .project-budget span {
   display: block;
 }
 
 .project-budget small {
   color: #d6c89d;
-  font-size: 10px;
+  font-size: 20px;
   letter-spacing: 2px;
 }
 
-.project-budget strong {
-  margin: 12px 0;
-  color: #e5b86f;
-  font-family: Georgia, serif;
-  font-size: 52px;
-  font-weight: 400;
-}
+
 
 .project-budget span {
   margin-top: 6px;
   color: rgba(255, 255, 255, .7);
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .project-image {
@@ -1041,9 +1041,8 @@ p {
 
 .financing-card h3 {
   margin-bottom: 15px;
-  font-family: Georgia, serif;
   font-size: 32px;
-  font-weight: 400;
+  font-weight: 700;
 }
 
 .financing-card p {
@@ -1206,7 +1205,6 @@ p {
   max-width: 220px;
   margin-top: 22px;
   color: rgba(255, 255, 255, .6);
-  font-family: Georgia, serif;
   font-size: 17px;
 }
 
@@ -1649,4 +1647,185 @@ p {
     border-radius: 100px;
   }
 
+}
+
+/* =====================================================
+   16. NOSOTROS · MISIÓN, VALORES Y GOBIERNO
+====================================================== */
+
+.about-purpose {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 90px;
+}
+
+.purpose-card {
+  padding: 40px;
+  background: var(--green-light);
+  border-radius: 24px;
+}
+
+.purpose-card h3,
+.about-values h3,
+.about-people h3 {
+  margin-bottom: 16px;
+  color: var(--green-dark);
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -.5px;
+}
+
+.purpose-card p {
+  margin-bottom: 0;
+}
+
+.purpose-card-dark {
+  background: var(--green-dark);
+}
+
+.purpose-card-dark h3 {
+  color: var(--orange);
+}
+
+.purpose-card-dark p {
+  color: rgba(255, 255, 255, .88);
+}
+
+.about-values {
+  margin-top: 80px;
+}
+
+.about-values h3 {
+  margin-bottom: 28px;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.values-grid li {
+  padding: 28px;
+  background: var(--white);
+  border-radius: 24px;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.values-grid li:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(25, 61, 48, .09);
+}
+
+.values-grid strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--green-dark);
+  font-size: 17px;
+}
+
+.values-grid p {
+  margin-bottom: 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.about-people {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 90px;
+  margin-top: 90px;
+}
+
+.about-people h4 {
+  margin: 28px 0 8px;
+  color: var(--green-dark);
+  font-size: 17px;
+}
+
+.about-people-image img {
+  height: 460px;
+  border-radius: 28px;
+}
+
+.governance-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 30px;
+  padding: 0;
+  list-style: none;
+}
+
+.governance-list li {
+  padding: 9px 16px;
+  color: var(--green-dark);
+  background: var(--green-light);
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (max-width: 950px) {
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-people {
+    gap: 45px;
+  }
+
+  .about-image img {
+    height: 360px;
+  }
+
+  .image-caption {
+    right: 0;
+    bottom: 15px;
+    max-width: 215px;
+    padding: 16px 18px;
+  }
+
+  .image-caption strong {
+    display: block;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 680px) {
+  .about-purpose,
+  .about-people {
+    grid-template-columns: 1fr;
+  }
+
+  .about-purpose,
+  .about-values,
+  .about-people {
+    margin-top: 55px;
+  }
+
+  .purpose-card {
+    padding: 28px 24px;
+    border-radius: 22px;
+  }
+
+   .values-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .values-grid li {
+    padding: 24px;
+    border-radius: 22px;
+  }
+
+  .about-people-image img {
+    height: 300px;
+    border-radius: 22px;
+  }
 }
