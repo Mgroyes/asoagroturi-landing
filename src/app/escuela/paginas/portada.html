@@ -1,0 +1,188 @@
+<!-- PORTADA DE LA ESCUELA -->
+<section class="esc-hero">
+  <div class="container esc-hero-grid">
+    <div>
+      <h1>
+        Seis meses para manejar mejor la plata y
+        <span>hacer crecer la finca</span>
+      </h1>
+      <p>
+        Una lección corta cada día, con ejemplos de aquí y calculadoras para
+        hacer sus propias cuentas. Certificado por cada lección, por cada mes y
+        por el programa completo.
+      </p>
+
+      <a [routerLink]="['/escuela', proxima().leccion.slug]" class="button button-primary">
+        @if (perfil.totalHechas()) {
+          Continuar: mes {{ proxima().mes.n }}, día {{ proxima().dia }}
+        } @else {
+          Empezar la primera lección
+        }
+      </a>
+    </div>
+
+    <img
+      src="/images/escuela/2965.webp"
+      width="520"
+      height="347"
+      alt="Tres productores conversan alrededor de una mesa bajo un árbol"
+    />
+  </div>
+</section>
+
+<!-- CIFRAS -->
+<section class="esc-cifras">
+  <ul class="container">
+    <li><strong>180</strong><b>Lecciones</b><span>Una por día.</span></li>
+    <li><strong>6</strong><b>Itinerarios</b><span>De un mes cada uno.</span></li>
+    <li><strong>8</strong><b>Temas del campo</b><span>Plata, crédito, ahorro, ventas y más.</span></li>
+    <li>
+      <strong>{{ perfil.totalHechas() }}</strong>
+      <b>Lecciones que usted ya aprendió</b>
+      <span>Su avance se guarda solo en este dispositivo.</span>
+    </li>
+  </ul>
+</section>
+
+<!-- ANTES DE EMPEZAR -->
+<section class="section esc-antes">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Conozca su finca <span>en cinco minutos</span></h2>
+      <p>
+        Dos herramientas para saber dónde está y por dónde empezar. Sus
+        respuestas se guardan solo en este dispositivo.
+      </p>
+    </div>
+
+    <div class="esc-dos">
+      <article class="esc-tarjeta">
+        <h3>¿En qué momento está su finca?</h3>
+        <p>Ocho preguntas para saber su etapa y qué mes del programa le conviene más.</p>
+        @if (perfil.perfil()?.etapa; as e) {
+          <p class="esc-estado">
+            Su resultado: etapa {{ e.etapa + 1 }} de 5 · {{ fechaLarga(e.fecha) }}
+          </p>
+        }
+        <a routerLink="/escuela/mi-etapa" class="button button-dark">Hacer el quiz</a>
+      </article>
+
+      <article class="esc-tarjeta">
+        <h3>Indicador de sostenibilidad</h3>
+        <p>
+          Veinte preguntas en cinco dimensiones: económica, productiva,
+          ambiental, social y organizativa.
+        </p>
+        @if (ultimaMedicion(); as m) {
+          <p class="esc-estado">
+            Última medición: {{ m.total }} de 100 · {{ fechaLarga(m.fecha) }}
+          </p>
+        }
+        <a routerLink="/escuela/indicador" class="button button-dark">Medir mi finca</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EL PROGRAMA -->
+<section class="section esc-programa" id="programa">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Seis itinerarios, <span>una lección por día</span></h2>
+      <p>
+        Cada mes es un itinerario de 30 lecciones con su propio certificado. Al
+        completar los seis, recibe el certificado del programa completo.
+      </p>
+    </div>
+
+    <form class="esc-buscador" role="search" (submit)="verResultados($event)">
+      <label for="esc-q">Buscar en la escuela</label>
+      <input
+        id="esc-q"
+        type="search"
+        autocomplete="off"
+        placeholder="Presupuesto, ahorro, crédito…"
+        [value]="busqueda()"
+        (input)="buscar($event)"
+      />
+      <p aria-live="polite">
+        @if (busqueda().trim()) {
+          {{ encontradas() }} {{ encontradas() === 1 ? 'lección encontrada' : 'lecciones encontradas' }}
+        } @else {
+          Lo más buscado: presupuesto · ahorro · crédito · gastos hormiga · costos · precio · agua · vender
+        }
+      </p>
+    </form>
+
+    <div class="esc-avance">
+      <span class="esc-barra"><i [style.width.%]="(perfil.totalHechas() / 180) * 100"></i></span>
+      <p>
+        <b>{{ perfil.totalHechas() }}</b> de 180 lecciones ·
+        <b>{{ mesesCompletos() }}</b> de 6 itinerarios completos
+      </p>
+      @if (mesesCompletos() === 6) {
+        <a routerLink="/escuela/certificado/programa" class="button button-primary">
+          Ver mi certificado del programa
+        </a>
+      }
+    </div>
+
+    @for (m of meses(); track m.mes.id) {
+      <article class="esc-mes" [id]="m.mes.id">
+        <button
+          type="button"
+          class="esc-mes-titulo"
+          [attr.aria-expanded]="abierto(m.mes)"
+          [attr.aria-controls]="m.mes.id + '-lista'"
+          (click)="alternar(m.mes)"
+        >
+          <small>Mes {{ m.mes.n }} · 30 lecciones</small>
+          <strong>{{ m.mes.nombre }}</strong>
+          <span>{{ m.mes.desc }}</span>
+          <span class="esc-barra"><i [style.width.%]="(m.cuantas / 30) * 100"></i></span>
+          <em>{{ m.cuantas }} de 30</em>
+        </button>
+
+        @if (abierto(m.mes)) {
+          <div class="esc-mes-cuerpo" [id]="m.mes.id + '-lista'">
+            <p class="esc-acciones">
+              <a [routerLink]="['/escuela', m.destino]" class="button button-dark">{{ m.boton }}</a>
+              @if (m.completo) {
+                <a [routerLink]="['/escuela/certificado', m.mes.id]" class="button button-primary">
+                  Ver mi certificado
+                </a>
+              }
+            </p>
+            <ol>
+              @for (l of m.lecciones; track l.slug) {
+                <li [class.hecha]="l.hecha">
+                  <a [routerLink]="['/escuela', l.slug]">
+                    <small>Día {{ l.dia }}</small>
+                    <span>{{ l.titulo }}</span>
+                    @if (l.hecha) {
+                      <i role="img" aria-label="Aprendida">✓</i>
+                    }
+                  </a>
+                </li>
+              }
+            </ol>
+          </div>
+        }
+      </article>
+    } @empty {
+      <p class="esc-vacio">No encontramos ese tema todavía. Pruebe con otra palabra.</p>
+    }
+  </div>
+</section>
+
+<!-- INVITACIÓN -->
+<section class="section esc-invita">
+  <div class="container">
+    <h2>¿Quiere llevar la escuela a su asociación o vereda?</h2>
+    <p>
+      Cuéntenos y organizamos jornadas de lectura y práctica con las familias de
+      su zona.
+    </p>
+    <a routerLink="/" fragment="contacto" class="button button-primary">Escríbanos</a>
+  </div>
+</section>

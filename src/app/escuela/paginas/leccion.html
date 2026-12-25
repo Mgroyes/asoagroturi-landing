@@ -1,0 +1,113 @@
+@if (lugar(); as u) {
+  <section class="esc-hero esc-hero-corto">
+    <div class="container">
+      <p class="esc-ruta">
+        <a routerLink="/escuela" [fragment]="u.mes.id">Mes {{ u.mes.n }}: {{ u.mes.nombre }}</a>
+        · Día {{ u.dia }} de 30
+      </p>
+      <h1>{{ u.leccion.titulo }}</h1>
+      @if (leccion(); as l) {
+        <p>
+          @if (l.tema !== u.mes.nombre) {
+            {{ l.tema }} ·
+          }
+          {{ l.nivel }} · {{ l.lectura }}
+        </p>
+      }
+    </div>
+  </section>
+
+  <article class="esc-leccion">
+    @if (leccion(); as l) {
+      <img
+        class="esc-foto"
+        [src]="'/images/escuela/' + l.imagen + '.webp'"
+        width="520"
+        height="347"
+        alt=""
+      />
+
+      @for (b of l.bloques; track b) {
+        @switch (b.tipo) {
+          @case ('texto') {
+            <div class="esc-texto" [innerHTML]="b.html" (click)="abrirEnlace($event)"></div>
+          }
+          @case ('calculadora') {
+            <esc-calculadora [tipo]="b.calculadora" />
+          }
+          @case ('quiz') {
+            <esc-quiz [bloque]="b" (terminado)="perfil.marcarAprendida(slug())" />
+          }
+          @case ('juego') {
+            <esc-juego [bloque]="b" />
+          }
+          @case ('lista') {
+            <esc-lista [bloque]="b" />
+          }
+          @case ('glosario') {
+            <esc-glosario [bloque]="b" />
+          }
+        }
+      }
+
+      <!-- CIERRE DE LA LECCIÓN -->
+      <div class="esc-cierre">
+        <button
+          type="button"
+          class="button button-primary"
+          [disabled]="aprendida()"
+          (click)="perfil.marcarAprendida(slug())"
+        >
+          {{ aprendida() ? 'Aprendida ✓' : 'Ya lo aprendí ✓' }}
+        </button>
+        @if (aprendida()) {
+          <a [routerLink]="['/escuela/certificado', 'L-' + slug()]" class="text-link">
+            Descargar constancia de la lección
+          </a>
+        } @else {
+          <span>Al marcarla suma a su itinerario «{{ u.mes.nombre }}».</span>
+        }
+      </div>
+
+      @if (mesCompleto()) {
+        <aside class="esc-mes-completo">
+          <h2>¡Completó el Mes {{ u.mes.n }}!</h2>
+          <p>Terminó las 30 lecciones de «{{ u.mes.nombre }}».</p>
+          <a [routerLink]="['/escuela/certificado', u.mes.id]" class="button button-primary">
+            Ver mi certificado
+          </a>
+        </aside>
+      }
+    } @else if (fallo()) {
+      <p class="esc-vacio" role="alert">
+        No pudimos cargar la lección. Revise su conexión a internet.
+        <button type="button" class="button button-dark" (click)="recargar()">Intentar de nuevo</button>
+      </p>
+    } @else {
+      <p class="esc-vacio" role="status">Cargando la lección…</p>
+    }
+
+    <nav class="esc-pasos" aria-label="Más lecciones">
+      @if (anterior(); as a) {
+        <a [routerLink]="['/escuela', a.slug]">
+          <small>← Lección anterior</small>
+          <b>{{ a.titulo }}</b>
+        </a>
+      }
+      @if (siguiente(); as s) {
+        <a [routerLink]="['/escuela', s.slug]" class="esc-siguiente">
+          <small>Siguiente lección →</small>
+          <b>{{ s.titulo }}</b>
+        </a>
+      }
+    </nav>
+  </article>
+} @else {
+  <section class="esc-hero esc-hero-corto">
+    <div class="container">
+      <h1>No encontramos esa lección</h1>
+      <p>Puede que la dirección esté mal escrita.</p>
+      <a routerLink="/escuela" class="button button-primary">Ver todas las lecciones</a>
+    </div>
+  </section>
+}

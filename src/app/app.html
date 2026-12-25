@@ -10,7 +10,7 @@
   <div class="container nav-container">
 
     <!-- LOGO -->
-    <a href="#inicio" class="brand" aria-label="Inicio ASOAGROTURÍ">
+    <a routerLink="/" fragment="inicio" class="brand" aria-label="Inicio ASOAGROTURÍ">
       <img
         src="/images/logo-asoagroturi.png"
         alt="ASOAGROTURÍ"
@@ -20,15 +20,16 @@
 
     <!-- NAVEGACIÓN ESCRITORIO -->
     <nav class="desktop-nav" aria-label="Navegación principal">
-      <a href="#nosotros">Nosotros</a>
-      <a href="#territorio">Territorio</a>
-      <a href="#proyecto">El proyecto</a>
-      <a href="#financiacion">Financiación</a>
-      <a href="#transparencia">Transparencia</a>
+      <a routerLink="/" fragment="nosotros">Nosotros</a>
+      <a routerLink="/" fragment="territorio">Territorio</a>
+      <a routerLink="/" fragment="proyecto">El proyecto</a>
+      <a routerLink="/" fragment="financiacion">Financiación</a>
+      <a routerLink="/" fragment="transparencia">Transparencia</a>
+      <a routerLink="/escuela" class="nav-escuela">Escuela virtual</a>
     </nav>
 
     <!-- BOTÓN PRINCIPAL -->
-    <a href="#contacto" class="button button-dark nav-cta">
+    <a routerLink="/" fragment="contacto" class="button button-dark nav-cta">
       Ser aliado <span>↗</span>
     </a>
 
@@ -52,39 +53,45 @@
 
     <div class="mobile-menu-links">
 
-      <a href="#nosotros"onclick="this.closest('details').removeAttribute('open')">
+      <a routerLink="/" fragment="nosotros" onclick="this.closest('details').removeAttribute('open')">
         <span class="menu-number">01</span>
         <span>Nosotros</span>
         <span class="menu-arrow">↗</span>
       </a>
 
-      <a href="#territorio"onclick="this.closest('details').removeAttribute('open')">
+      <a routerLink="/" fragment="territorio" onclick="this.closest('details').removeAttribute('open')">
         <span class="menu-number">02</span>
         <span>Territorio</span>
         <span class="menu-arrow">↗</span>
       </a>
 
-      <a href="#proyecto"onclick="this.closest('details').removeAttribute('open')">
+      <a routerLink="/" fragment="proyecto" onclick="this.closest('details').removeAttribute('open')">
         <span class="menu-number">03</span>
         <span>El proyecto</span>
         <span class="menu-arrow">↗</span>
       </a>
 
-      <a href="#financiacion"onclick="this.closest('details').removeAttribute('open')">
+      <a routerLink="/" fragment="financiacion" onclick="this.closest('details').removeAttribute('open')">
         <span class="menu-number">04</span>
         <span>Financiación</span>
         <span class="menu-arrow">↗</span>
       </a>
 
-      <a href="#transparencia"onclick="this.closest('details').removeAttribute('open')">
+      <a routerLink="/" fragment="transparencia" onclick="this.closest('details').removeAttribute('open')">
         <span class="menu-number">05</span>
         <span>Transparencia</span>
         <span class="menu-arrow">↗</span>
       </a>
 
+      <a routerLink="/escuela" onclick="this.closest('details').removeAttribute('open')">
+        <span class="menu-number">06</span>
+        <span>Escuela virtual</span>
+        <span class="menu-arrow">↗</span>
+      </a>
+
     </div>
 
-    <a href="#contacto"  class="mobile-menu-cta" onclick="this.closest('details').removeAttribute('open')">
+    <a routerLink="/" fragment="contacto"  class="mobile-menu-cta" onclick="this.closest('details').removeAttribute('open')">
       Ser aliado 
       <span>↗</span>
     </a>
@@ -102,643 +109,7 @@
 </header>
 
 
-<main>
-
-  <!-- =================================================
-       01. HERO / PORTADA
-  ================================================== -->
-  <section class="hero" id="inicio">
-
-    <div class="hero-background"></div>
-
-    <div class="container hero-content">
-
-      <span class="eyebrow eyebrow-light">
-        LA ELVIRA · ARIGUANÍ · MAGDALENA
-      </span>
-
-      <h1>
-        El campo tiene futuro.
-        <span>Construyámoslo juntos.</span>
-      </h1>
-
-      <p class="hero-description">
-        Impulsamos el desarrollo productivo de las familias
-        campesinas mediante soluciones sostenibles,
-        oportunidades y organización comunitaria.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#proyecto" class="button button-primary">
-          Conocer el proyecto <span>↗</span>
-        </a>
-
-        <a href="#nosotros" class="text-link-light">
-          Descubre nuestra historia →
-        </a>
-      </div>
-
-      <div class="hero-bottom">
-        <span>Una iniciativa de Asoagroturí</span>
-        <span>Desarrollo rural sostenible</span>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- =================================================
-       02. CIFRAS / PRESENTACIÓN
-  ================================================== -->
-  <section class="impact-strip">
-    <div class="container impact-grid">
-
-      <div class="impact-intro">
-        <span class="eyebrow">NUESTRO PROPÓSITO</span>
-        <h2>Organizar el campo para vivir mejor de él.</h2>
-      </div>
-
-      <div class="impact-item">
-        <strong>12</strong>
-        <span>Meses de proyecto estimados</span>
-      </div>
-
-      <div class="impact-item">
-        <strong>50</strong>
-        <span>Familias proyectadas</span>
-      </div>
-
-      <div class="impact-item">
-        <strong>4</strong>
-        <span>Grandes líneas de intervención</span>
-      </div>
-
-    </div>
-    <p class="container data-note">
-      Cifras de alcance proyectado de Fincas que Rinden,<br>
-      sujetas a validación técnica y financiación.
-    </p>
-  </section>
-
-
-<!-- =================================================
-     03. NOSOTROS
-================================================== -->
-<section class="section about-section" id="nosotros">
-  <div class="container">
-
-    <!-- QUIÉNES SOMOS -->
-    <div class="about-grid">
-
-      <div class="about-image">
-        <img
-          src="/images/nosotros-familias.webp"
-          alt="Siete personas de la asociación frente a una casa blanca de madera con flores colgantes"
-          width="1500"
-          height="1000"
-        />
-
-        <div class="image-caption">
-          <span>NUESTRA GENTE</span>
-          <strong>Decidimos con la razón, trabajamos con el corazón.</strong>
-        </div>
-      </div>
-
-      <div class="about-content">
-        <span class="eyebrow">QUIÉNES SOMOS</span>
-
-        <h2>
-          Familias que
-          <span>creen en el campo.</span>
-        </h2>
-
-        <p>
-          Somos la Asociación Agropecuaria y Turística de
-          Productores del Campo de Ariguaní, Magdalena.
-        </p>
-
-        <p>
-          Nacimos de una convicción sencilla: al campo le va mejor
-          cuando sus familias se organizan. Por eso trabajamos una
-          nueva forma de hacer campo, donde la producción
-          agropecuaria, el valor agregado y el turismo rural
-          comunitario crecen juntos.
-        </p>
-
-        <a href="#territorio" class="text-link">
-          Conoce nuestro territorio →
-        </a>
-      </div>
-
-    </div>
-
-    <!-- MISIÓN Y VISIÓN -->
-    <div class="about-purpose">
-
-      <article class="purpose-card purpose-card-dark">
-        <h3>Misión</h3>
-        <p>
-          Organizar y fortalecer a las familias campesinas para
-          producir de manera colectiva, eficiente y sostenible,
-          mejorar sus ingresos, reducir riesgos y construir
-          bienestar económico, social y ambiental desde el campo.
-        </p>
-      </article>
-
-      <article class="purpose-card">
-        <h3>Visión</h3>
-        <p>
-          Ser una asociación sólida, organizada y reconocida a nivel
-          municipal, que genere valor sostenible para sus asociados,
-          con ingresos más estables, inclusión de jóvenes y mujeres
-          y mayor arraigo comunitario.
-        </p>
-      </article>
-
-    </div>
-
-    <!-- VALORES -->
-    <div class="about-values">
-      <h3>Lo que cuidamos</h3>
-
-      <ul class="values-grid">
-        <li>
-          <strong>La comunidad</strong>
-          <p>Nadie avanza solo. Las decisiones y los logros se comparten.</p>
-        </li>
-        <li>
-          <strong>El territorio</strong>
-          <p>Ariguaní es nuestra casa y la raíz de lo que producimos.</p>
-        </li>
-        <li>
-          <strong>La sostenibilidad</strong>
-          <p>Cuidamos el suelo, el agua y los animales para quienes vienen después.</p>
-        </li>
-        <li>
-          <strong>El trabajo conjunto</strong>
-          <p>Sumamos manos, saberes y esfuerzos para llegar más lejos.</p>
-        </li>
-      </ul>
-    </div>
-
-    <!-- MUJERES, JÓVENES Y GOBIERNO -->
-    <div class="about-people">
-
-      <div class="about-people-content">
-        <h3>El campo del futuro se hace entre todos</h3>
-
-        <p>
-          Trabajamos para que más mujeres y más jóvenes tengan un
-          lugar en la vida productiva y en las decisiones de la
-          asociación.
-        </p>
-
-        <h4>Cómo nos gobernamos</h4>
-
-        <p>
-          Las decisiones se toman entre todos, a través de cinco
-          órganos que dirigen, ejecutan y controlan:
-        </p>
-
-        <ul class="governance-list">
-          <li>Asamblea General</li>
-          <li>Junta Directiva</li>
-          <li>Representante Legal</li>
-          <li>Comités de apoyo</li>
-          <li>Fiscalía</li>
-        </ul>
-
-        <a href="https://asoagroturi.com/nosotros" class="text-link" target="_blank" rel="noopener noreferrer">
-          Conoce más sobre nosotros →
-        </a>
-      </div>
-
-      <div class="about-people-image">
-        <img
-          src="/images/nosotros-mujer-rural.webp"
-          alt="Mujer sonriente con sombrero y camisa rosada junto a un calabazo forrado en red de cuerda"
-          width="1500"
-          height="1000"
-          loading="lazy"
-        />
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-
-  <!-- =================================================
-       04. DIAGNÓSTICO / PROBLEMÁTICA
-  ================================================== -->
-  <section class="section diagnosis-section">
-    <div class="container">
-
-      <div class="section-heading">
-        <span class="eyebrow">EL DESAFÍO</span>
-
-        <h2>
-          El potencial del campo
-          <span>necesita oportunidades.</span>
-        </h2>
-
-        <p>
-          Las familias campesinas enfrentan desafíos que
-          limitan su capacidad de producir, diversificar
-          sus ingresos y construir estabilidad.
-        </p>
-      </div>
-
-      <div class="problem-grid">
-
-  <article class="problem-card">
-    <span class="card-number">01</span>
-    <img class="problem-icon" src="/images/sol.png" alt="Sol" />
-    <h3>Vulnerabilidad climática</h3>
-    <p>
-      La dependencia de las lluvias y las temporadas
-      de sequía afectan la continuidad productiva.
-    </p>
-  </article>
-
-  <article class="problem-card">
-    <span class="card-number">02</span>
-    <img class="problem-icon" src="/images/agua.png" alt="agua" />
-    <h3>Limitaciones de infraestructura</h3>
-    <p>
-      Se requieren soluciones de agua,
-      almacenamiento y adecuación productiva.
-    </p>
-  </article>
-
-  <article class="problem-card">
-    <span class="card-number">03</span>
-    <img class="problem-icon" src="/images/grafico.png" alt="grafico" />
-    <h3>Ingresos poco diversificados</h3>
-    <p>
-      Las familias necesitan fortalecer sus
-      actividades productivas y comerciales.
-    </p>
-  </article>
-
-  <article class="problem-card">
-    <span class="card-number">04</span>
-    <img class="problem-icon" src="/images/granja.png" alt="granja" />
-    <h3>Acceso limitado a oportunidades</h3>
-    <p>
-      La formación, asistencia técnica y financiación
-      son fundamentales para avanzar.
-    </p>
-  </article>
-
-</div>
-
-    </div>
-  </section>
-
-
-  <!-- =================================================
-       05. TERRITORIO
-  ================================================== -->
-  <section class="section territory-section" id="territorio">
-
-    <div class="container territory-grid">
-
-      <div class="territory-content">
-        <span class="eyebrow">NUESTRO TERRITORIO</span>
-
-        <h2>
-          La Elvira.
-          <span>Una tierra llena de posibilidades.</span>
-        </h2>
-
-        <p>
-          En el territorio encontramos conocimientos
-          campesinos, vocación agropecuaria, recursos
-          naturales y familias dispuestas a trabajar
-          por un futuro sostenible.
-        </p>
-
-        <div class="territory-location">
-          <span>⌖</span>
-          <div>
-            <strong>Vereda La Elvira</strong>
-            <small>Ariguaní · Magdalena · Colombia</small>
-          </div>
-        </div>
-
-        <a href="#proyecto" class="button button-dark">
-          Descubre nuestra iniciativa →
-        </a>
-      </div>
-
-      <div class="territory-image">
-        <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1000"
-          alt="Paisaje rural y tierras agrícolas" loading="lazy" />
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- =================================================
-       06. PROYECTO PRIORITARIO
-  ================================================== -->
-  <section class="section project-section" id="proyecto">
-
-    <div class="container">
-
-      <div class="project-heading">
-        <div>
-          <span class="eyebrow eyebrow-light">
-            PROYECTO PRIORITARIO
-          </span>
-
-          <h2>
-            Fincas que
-            <span>Rinden.</span>
-          </h2>
-
-          <p>
-            Una estrategia integral para fortalecer
-            las capacidades productivas de las familias
-            campesinas de La Elvira.
-          </p>
-        </div>
-
-        <div class="project-budget">
-          <small>PRODUCCIÓN</small>
-          <strong>Productos sostenibles</strong>
-          <span>Productos 100%locales</span>
-          <span>Proyecto en formulación</span>
-        </div>
-      </div>
-
-      <div class="project-image">
-        <img src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=1600"
-          alt="Paisaje de finca y producción rural" loading="lazy" />
-
-        <span class="project-image-label">
-          PRODUCIR MEJOR · VIVIR MEJOR
-        </span>
-      </div>
-
-      <div class="project-components">
-
-  <article class="component-card">
-    <span>01</span>
-    <img class="component-icon" src="/images/gota_natural.png" alt="Gota de agua" />
-    <h3>Agua e infraestructura</h3>
-    <p>
-      Evaluación de fuentes de agua, almacenamiento,
-      distribución, riego y adecuaciones productivas.
-    </p>
-  </article>
-
-  <article class="component-card">
-    <span>02</span>
-    <img class="component-icon" src="/images/capacitacion.png" alt="Capacitación" />
-    <h3>Formación y asistencia técnica</h3>
-    <p>
-      Capacitación, acompañamiento y planificación
-      productiva para las familias.
-    </p>
-  </article>
-
-  <article class="component-card">
-    <span>03</span>
-    <img class="component-icon" src="/images/documento.png" alt="documento" />
-    <h3>Tecnificación y diversificación</h3>
-    <p>
-      Mejoramiento productivo, cultivos,
-      pasturas y alternativas económicas.
-    </p>
-  </article>
-
-  <article class="component-card">
-    <span>04</span>
-    <img class="component-icon" src="/images/persona_cultivo.png" alt="Persona en cultivo" />
-    <h3>Fortalecimiento y sostenibilidad</h3>
-    <p>
-      Organización, seguimiento, evaluación
-      y mantenimiento de las inversiones.
-    </p>
-  </article>
-
-</div>
-
-      <div class="project-footer">
-        <span>12 meses · 4 fases de intervención</span>
-
-        <a href="#financiacion" class="button button-primary">
-          Quiero financiar este proyecto →
-        </a>
-      </div>
-
-      <p class="data-note project-note">
-        Presupuesto y cobertura indicativos, sujetos a
-        estudios técnicos, caracterización de las familias,
-        cotizaciones y disponibilidad de financiación.
-      </p>
-
-    </div>
-  </section>
-
-
-  <!-- =================================================
-       07. FINANCIACIÓN
-  ================================================== -->
-  <section class="section financing-section" id="financiacion">
-
-    <div class="container financing-grid">
-
-      <div class="financing-content">
-        <span class="eyebrow">CONSTRUYAMOS ALIANZAS</span>
-
-        <h2>
-          Tu apoyo puede
-          <span>transformar el campo.</span>
-        </h2>
-
-        <p>
-          Buscamos empresas, organizaciones, entidades
-          públicas, cooperación y aliados técnicos que
-          quieran contribuir al desarrollo rural sostenible.
-        </p>
-
-        <ul class="benefit-list">
-          <li>Financiación del proyecto.</li>
-          <li>Alianzas institucionales y empresariales.</li>
-          <li>Asistencia técnica y conocimiento especializado.</li>
-          <li>Equipamiento y aportes en especie.</li>
-        </ul>
-
-      </div>
-
-      <div class="financing-card">
-
-        <span class="eyebrow eyebrow-light">
-          HAGAMOS EQUIPO
-        </span>
-
-        <h3>¿Cómo te gustaría participar?</h3>
-
-        <p>
-          Conversemos sobre las posibilidades de colaboración.
-        </p>
-
-        <a href="#contacto" class="button button-primary button-full">
-          Quiero ser aliado →
-        </a>
-
-        <a href="mailto:correspondencia@asoagroturi.com?subject=Proyecto%20Fincas%20que%20Rinden"
-          class="button button-outline button-full">
-          Contactar a la asociación
-        </a>
-
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- =================================================
-       08. TRANSPARENCIA
-  ================================================== -->
-  <section class="section transparency-section" id="transparencia">
-
-    <div class="container transparency-grid">
-
-      <div>
-        <span class="eyebrow">CONFIANZA Y TRANSPARENCIA</span>
-
-        <h2>
-          Cada aporte merece
-          <span>claridad y responsabilidad.</span>
-        </h2>
-
-        <p>
-          Creemos que la confianza se construye con información
-          verificable, gestión responsable y seguimiento
-          de los recursos.
-        </p>
-
-        <a href="https://asoagroturi.com/transparencia" class="text-link" target="_blank" rel="noopener noreferrer">
-          Consultar información institucional →
-        </a>
-      </div>
-
-      <div class="trust-items">
-
-        <article>
-          <span>01</span>
-          <div>
-            <h3>Información legal</h3>
-            <p>Identidad jurídica y documentos institucionales.</p>
-          </div>
-        </article>
-
-        <article>
-          <span>02</span>
-          <div>
-            <h3>Gestión de recursos</h3>
-            <p>Registro de ingresos, gastos y soportes.</p>
-          </div>
-        </article>
-
-        <article>
-          <span>03</span>
-          <div>
-            <h3>Seguimiento</h3>
-            <p>Verificación técnica y financiera del proyecto.</p>
-          </div>
-        </article>
-
-        <article>
-          <span>04</span>
-          <div>
-            <h3>Rendición de cuentas</h3>
-            <p>Información clara para aliados y participantes.</p>
-          </div>
-        </article>
-
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- =================================================
-       09. CONTACTO / CAPTACIÓN DE ALIADOS
-  ================================================== -->
-  <section class="section contact-section" id="contacto">
-
-    <div class="container contact-container">
-
-      <span class="eyebrow eyebrow-light">
-        EL SIGUIENTE PASO COMIENZA AQUÍ
-      </span>
-
-      <h2>
-        Hagamos que el campo
-        <span>tenga más oportunidades.</span>
-      </h2>
-
-      <p>
-        Déjanos tus datos y cuéntanos cómo te gustaría
-        participar en esta iniciativa.
-      </p>
-
-      <form class="contact-form" action="mailto:correspondencia@asoagroturi.com" method="post" enctype="text/plain">
-
-        <label for="nombre">Nombre completo</label>
-        <input id="nombre" name="Nombre" type="text" placeholder="Tu nombre" autocomplete="name" required />
-
-        <label for="email">Correo electrónico</label>
-        <input id="email" name="Correo" type="email" placeholder="correo@empresa.com" autocomplete="email" required />
-
-        <label for="organizacion">Empresa u organización</label>
-        <input id="organizacion" name="Organizacion" type="text" placeholder="Nombre de tu organización"
-          autocomplete="organization" />
-
-        <label for="interes">¿Cómo te gustaría participar?</label>
-        <select id="interes" name="Interes" required>
-          <option value="">Selecciona una opción</option>
-          <option>Financiación del proyecto</option>
-          <option>Alianza empresarial</option>
-          <option>Cooperación institucional</option>
-          <option>Asistencia técnica</option>
-          <option>Aporte en especie</option>
-          <option>Otra oportunidad</option>
-        </select>
-
-        <label for="mensaje">Cuéntanos un poco más</label>
-        <textarea id="mensaje" name="Mensaje" rows="4" placeholder="Queremos conocer tu propuesta..."></textarea>
-
-        <label class="privacy-check">
-          <input type="checkbox" required />
-          <span>
-            Autorizo el tratamiento de mis datos personales
-            conforme a la política de privacidad.
-          </span>
-        </label>
-
-        <button type="submit" class="button button-primary button-full">
-          Enviar solicitud →
-        </button>
-
-      </form>
-
-      <p class="contact-email">
-        También puedes escribirnos a
-        correspondencia@asoagroturi.com
-      </p>
-
-    </div>
-  </section>
-
-</main>
+<router-outlet />
 
 
 <!-- =====================================================
@@ -749,7 +120,7 @@
   <div class="container footer-grid">
 
     <div class="footer-brand">
-      <a href="#inicio" class="brand brand-footer">
+      <a routerLink="/" fragment="inicio" class="brand brand-footer">
     <img
       src="/images/logoblanco.png"
       alt="Logo de ASOAGROTURÍ"
@@ -765,17 +136,18 @@
 
     <div class="footer-column">
       <strong>Explora</strong>
-      <a href="#nosotros">Nosotros</a>
-      <a href="#territorio">Territorio</a>
-      <a href="#proyecto">Proyecto</a>
-      <a href="#financiacion">Financiación</a>
+      <a routerLink="/" fragment="nosotros">Nosotros</a>
+      <a routerLink="/" fragment="territorio">Territorio</a>
+      <a routerLink="/" fragment="proyecto">Proyecto</a>
+      <a routerLink="/" fragment="financiacion">Financiación</a>
+      <a routerLink="/escuela">Escuela virtual</a>
     </div>
 
     <div class="footer-column">
       <strong>Institucional</strong>
-      <a href="#transparencia">Transparencia</a>
+      <a routerLink="/" fragment="transparencia">Transparencia</a>
       <a href="https://asoagroturi.com/" target="_blank" rel="noopener noreferrer">Sitio corporativo</a>
-      <a href="#contacto">Contacto</a>
+      <a routerLink="/" fragment="contacto">Contacto</a>
     </div>
 
     <div class="footer-column">

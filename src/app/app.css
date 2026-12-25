@@ -5,7 +5,7 @@
 
 /* 1. VARIABLES GLOBALES */
 
-:host {
+app-root {
   --green-dark: #1B723E;
   --green: #11402A;
   --green-light: #e7eee4;
@@ -260,6 +260,18 @@ p {
   background: rgba(27, 114, 62, 0.09);
 }
 
+/* ESCUELA VIRTUAL */
+
+.desktop-nav .nav-escuela {
+  color: var(--green);
+  background: var(--orange);
+}
+
+.desktop-nav .nav-escuela:hover {
+  color: var(--white);
+  background: var(--green-dark);
+}
+
 /* BOTÓN SER ALIADO */
 
 .nav-cta {
@@ -491,7 +503,7 @@ p {
    RESPONSIVE
 ====================================================== */
 
-@media (max-width: 850px) {
+@media (max-width: 1000px) {
 
   .desktop-nav {
     display: none;
@@ -881,12 +893,24 @@ p {
 
 .project-budget {
   flex-shrink: 0;
-  width: 260px;
+  width: 200px;
   padding: 20px;
   border: 1px solid rgba(255, 255, 255, .25);
 }
 
-.project-budget strong{
+.project-budget small,
+.project-budget strong,
+.project-budget span {
+  display: block;
+}
+
+.project-budget small {
+  color: #d6c89d;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.project-budget strong {
   margin: 10px 0;
   color: #e5b86f;
   font-size: 40px;
@@ -894,23 +918,10 @@ p {
   font-weight: 700;
 }
 
-.project-budget small,
-.project-budget span {
-  display: block;
-}
-
-.project-budget small {
-  color: #d6c89d;
-  font-size: 20px;
-  letter-spacing: 2px;
-}
-
-
-
 .project-budget span {
   margin-top: 6px;
   color: rgba(255, 255, 255, .7);
-  font-size: 14px;
+  font-size: 11px;
 }
 
 .project-image {
@@ -1431,10 +1442,6 @@ p {
     gap: 25px;
   }
 
-  .project-budget {
-    width: 100%;
-  }
-
   .project-image img {
     height: 300px;
   }
@@ -1814,7 +1821,7 @@ p {
     border-radius: 22px;
   }
 
-   .values-grid {
+  .values-grid {
     grid-template-columns: 1fr;
     gap: 12px;
   }

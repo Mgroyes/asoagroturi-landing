@@ -1,0 +1,76 @@
+<div class="esc">
+
+  <!-- BARRA DE LA PERSONA -->
+  <div class="esc-persona">
+    <div class="container">
+      <a routerLink="/escuela" class="esc-persona-inicio">Escuela de la finca</a>
+
+      @if (perfil.perfil(); as p) {
+        <p>
+          Hola, <b>{{ perfil.primerNombre() }}</b> ·
+          {{ perfil.totalHechas() }} de 180 lecciones
+        </p>
+        <details class="esc-cuenta-menu">
+          <summary>Mi cuenta</summary>
+          <div>
+            <p><b>{{ p.nombre }}</b><br />Cel. {{ p.celular }}</p>
+            <button type="button" (click)="perfil.salir()">Cambiar de persona</button>
+            <button type="button" (click)="borrar()">Borrar mis datos</button>
+          </div>
+        </details>
+      } @else {
+        <button type="button" class="esc-ingresar" (click)="perfil.pedirIngreso()">
+          Guardar mi avance
+        </button>
+      }
+    </div>
+
+    @if (perfil.errorGuardado()) {
+      <p class="esc-persona-error" role="alert">
+        Este navegador no permite guardar su avance. Salga del modo privado o
+        libere espacio en el equipo.
+      </p>
+    }
+  </div>
+
+  <router-outlet />
+
+  <!-- INGRESO SIN CLAVES -->
+  <dialog #dialogo class="esc-dialogo" aria-labelledby="esc-ingreso" (cancel)="perfil.cancelarIngreso()" (close)="perfil.cancelarIngreso()">
+    <h2 id="esc-ingreso">Guarde su avance</h2>
+    <p>
+      Escriba su nombre y su celular. No necesita clave. Si ya estudió en este
+      equipo, use el mismo celular y seguirá donde iba.
+    </p>
+
+    <form novalidate (submit)="ingresar($event)">
+      <label>
+        <span>Su nombre completo</span>
+        <input name="nombre" type="text" autocomplete="name" maxlength="80" placeholder="Ej.: María Pérez" />
+      </label>
+      <label>
+        <span>Su número de celular</span>
+        <input name="celular" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="Ej.: 300 123 4567" />
+      </label>
+      <p class="esc-error" role="alert">{{ error() }}</p>
+      <button type="submit" class="button button-dark button-full">Entrar a la escuela</button>
+    </form>
+
+    @if (perfil.conocidos().length) {
+      <div class="esc-conocidos">
+        <p>Ya estudiaron en este equipo:</p>
+        @for (c of perfil.conocidos(); track c.celular) {
+          <button type="button" (click)="perfil.ingresar(c.nombre, c.celular)">
+            Soy {{ c.nombre }}
+          </button>
+        }
+      </div>
+    }
+
+    <p class="esc-privacidad">
+      Sus datos se guardan solo en este dispositivo. No se envían a nadie.
+    </p>
+    <button type="button" class="esc-cerrar" (click)="perfil.cancelarIngreso()">Ahora no</button>
+  </dialog>
+
+</div>

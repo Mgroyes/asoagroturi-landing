@@ -1,0 +1,88 @@
+<section class="esc-hero esc-hero-corto">
+  <div class="container">
+    <h1>Indicador de sostenibilidad <span>de su finca</span></h1>
+    <p>
+      Veinte preguntas en cinco dimensiones. Responda con sinceridad: es para
+      usted. Su resultado se guarda solo en este dispositivo.
+    </p>
+  </div>
+</section>
+
+<section class="esc-leccion">
+  @if (medicion(); as m) {
+    <div class="esc-resultado" role="status">
+      <p>Total, de 100</p>
+      <strong class="esc-puntaje">{{ m.total }}</strong>
+      <span class="esc-nivel" [class]="nivel().clase">{{ nivel().nombre }}</span>
+      <p>{{ nivel().texto }}</p>
+      @if (comparacion()) {
+        <p><b>{{ comparacion() }}</b></p>
+      }
+    </div>
+
+    <dl class="esc-dimensiones">
+      @for (d of dimensiones; track d.id) {
+        <div>
+          <dt>{{ d.nombre }}</dt>
+          <dd>
+            <span class="esc-barra"><i [style.width.%]="m.puntajes[d.id]"></i></span>
+            <b>{{ m.puntajes[d.id] }} %</b>
+          </dd>
+        </div>
+      }
+    </dl>
+
+    @if (masBaja(); as b) {
+      <div class="esc-recomendadas">
+        <h2>Lecciones para la dimensión {{ b.nombre }}</h2>
+        @for (l of b.lecciones; track l.slug) {
+          <a [routerLink]="['/escuela', l.slug]">{{ l.titulo }} →</a>
+        }
+      </div>
+    }
+
+    <p class="esc-acciones">
+      <button type="button" class="button button-dark" (click)="volverAMedir()">Volver a medir</button>
+      @if (perfil.perfil()?.mediciones?.length) {
+        <button type="button" class="esc-secundario" (click)="borrar()">Borrar mis resultados</button>
+      }
+    </p>
+  } @else {
+    <form (submit)="enviar($event)">
+      @for (d of dimensiones; track d.id) {
+        <section class="esc-dimension">
+          <h2>{{ d.nombre }}</h2>
+          @for (p of d.preguntas; track p; let n = $index) {
+            <fieldset
+              [id]="d.id + '-' + n"
+              [class.falta]="intento() && respuestas()[d.id + '-' + n] === undefined"
+            >
+              <legend>{{ p }}</legend>
+              <div class="esc-escala">
+                @for (e of escala; track e; let v = $index) {
+                  <label>
+                    <input
+                      type="radio"
+                      [name]="d.id + n"
+                      [value]="v"
+                      [checked]="respuestas()[d.id + '-' + n] === v"
+                      (change)="responder(d.id + '-' + n, v)"
+                    />
+                    <span>{{ e }}</span>
+                  </label>
+                }
+              </div>
+            </fieldset>
+          }
+        </section>
+      }
+
+      <p class="esc-error" aria-live="polite">
+        @if (intento() && faltan()) {
+          {{ faltan() === 1 ? 'Le falta 1 respuesta.' : 'Le faltan ' + faltan() + ' respuestas.' }}
+        }
+      </p>
+      <button type="submit" class="button button-dark">Ver mi resultado</button>
+    </form>
+  }
+</section>
