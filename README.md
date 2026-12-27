@@ -1,6 +1,6 @@
 # ASOAGROTURÍ · Landing y Escuela virtual
 
-> 🚧 **Proyecto en ajustes y remodelación.** El sitio funciona, pero el diseño, los textos y algunas funciones todavía pueden cambiar. No es la versión final.
+>  **Proyecto en ajustes y remodelación.** El sitio funciona, pero el diseño, los textos y algunas funciones todavía pueden cambiar. No es la versión final.
 
 Sitio web de **ASOAGROTURÍ**, la Asociación Agropecuaria y Turística de Productores del Campo de Ariguaní (Magdalena, Colombia). Reúne dos partes:
 
